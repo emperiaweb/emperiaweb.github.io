@@ -160,6 +160,13 @@ a{color:inherit;text-decoration:none}
 .foot{--base:max(clamp(22px,3.4vh,38px),env(safe-area-inset-bottom))}
 .foot .next{position:absolute;z-index:1;right:var(--pad);top:calc(var(--amp-h) * .3585);transform:translateY(-50%);font-size:clamp(14px,1.08vw,16px);line-height:1;color:var(--soft);transition:color .2s;white-space:nowrap}
 .foot .next:hover{color:#fff}
+/* FITUR 2027 note: dates under "what's next", appointment line midway to the contact block; remove after 24 Jan 2027 */
+.foot .fitur,.foot .appt{position:absolute;z-index:1;right:var(--pad);width:max-content;white-space:nowrap;text-align:right;line-height:1;transition:color .2s}
+.foot .fitur{top:calc(var(--fh) * .3585 + clamp(22px,2vw,34px));font-family:Raleway,"Helvetica Neue",Arial,sans-serif;font-weight:400;font-size:clamp(10px,.62vw,12px);letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase;color:rgba(201,196,170,.72)}
+.foot .fitur .rule{display:inline-block;width:1px;height:1.1em;margin:0 .9em 0 .6em;vertical-align:-.2em;background:currentColor;opacity:.5}
+.foot .fitur .br{display:block;height:.7em}
+.foot .appt{top:calc((var(--fh) * 1.03775 + clamp(22px,2vw,34px) - var(--base) / 2) / 2);transform:translateY(-50%);font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(13px,.86vw,16px);letter-spacing:.02em;color:var(--mute)}
+.foot .fitur:hover,.foot .appt:hover{color:#fff}
 @media (max-width:860px){
   .approach .grid{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr;gap:46px}
@@ -172,6 +179,8 @@ a{color:inherit;text-decoration:none}
   .foot{--fh:96vw}
   .foot .amp{transform:translateX(-6%)}
   .contact a{font-size:11px}.cities{font-size:9.5px}.copy{font-size:9px}
+  .foot .fitur{top:calc(var(--fh) * .1 + 24px);font-size:9.5px}
+  .foot .appt{top:calc(var(--fh) * .3585 - .9em);transform:none;font-size:12.5px}
   .foot .next{top:calc(var(--fh) * .1);font-size:13px}
 }
 @media (max-height:520px) and (orientation:landscape){
@@ -186,7 +195,9 @@ a{color:inherit;text-decoration:none}
     <a href="tel:+17863319121">+1 786 331 9121</a>
     <p class="j cities">MIA · MEX · MAD</p>
   </address>
-  <a class="next" href="mailto:next@emperiaweb.com">what's next&nbsp;&nbsp;&gt;</a>
+  <a class="fitur" href="mailto:next@emperiaweb.com?subject=FITUR%202027" aria-label="Madrid, FITUR, 20 to 24 January 2027">Madrid<span class="rule" aria-hidden="true"></span>FITUR<span class="br" aria-hidden="true"></span>20 to 24 January 2027</a>
+  <a class="appt" href="mailto:next@emperiaweb.com?subject=FITUR%202027">meetings by appointment</a>
+  <a class="next" href="mailto:next@emperiaweb.com?subject=FITUR%202027">what's next&nbsp;&nbsp;&gt;</a>
   <div class="base">
     <p class="j copy">© 2026 EMPERIA</p>
   </div>
