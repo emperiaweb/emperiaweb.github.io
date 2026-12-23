@@ -98,12 +98,13 @@ a{color:inherit;text-decoration:none}
 <div class="body reveal"><p>EMPERIA brings strategy, narrative, design and implementation under a single counsel. Owners and developers move forward with clarity, and the original vision holds through every phase of the project.</p><p>We call it VIA, Vertically Integrated Advisory: three decades of hospitality practice, close relationships with the world’s leading luxury brands, and a commitment to the highest standards of the industry.</p></div></div></section>
 <style>
 .bridge{--bleed:clamp(16px,3vw,44px);background:linear-gradient(180deg,var(--green) 0 50%,var(--sand) 50% 100%);padding:clamp(40px,6vh,72px) calc(var(--pad) - var(--bleed))}
-.bridge figure{max-width:calc(1240px + 2*var(--bleed));margin:0 auto;position:relative;aspect-ratio:2.6/1;background:url(detail.jpg) center/cover no-repeat;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.bridge figure{max-width:calc(1240px + 2*var(--bleed));margin:0 auto;position:relative;container-type:inline-size;aspect-ratio:2.6/1;background:url(detail.jpg) center/cover no-repeat;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
 .bridge figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.42))}
-.bridge figcaption{position:absolute;z-index:1;left:var(--bleed);bottom:clamp(14px,1.8vw,26px);font-family:Raleway,"Helvetica Neue",Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.34em;font-size:clamp(9.5px,.66vw,12px);line-height:1;color:rgba(255,255,255,.72)}
-.bridge figcaption .rule{display:inline-block;width:1px;height:1.1em;margin:0 1.1em 0 .8em;vertical-align:-.2em;background:currentColor;opacity:.45}
+.bridge figcaption{position:absolute;z-index:1;left:var(--bleed);right:var(--bleed);bottom:clamp(14px,1.8vw,26px);display:flex;justify-content:space-between;align-items:center;font-family:Raleway,"Helvetica Neue",Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0;font-size:clamp(8px,1.55cqw,20px);line-height:1;color:rgba(255,255,255,.74)}
+.bridge figcaption .strong{font-weight:500;color:rgba(255,255,255,.86)}
+.bridge figcaption .rule{display:block;flex:none;width:1px;height:1.15em;background:currentColor;opacity:.45}
 </style>
-<section class="bridge"><figure class="reveal"><figcaption>Many connections<span class="rule" aria-hidden="true"></span>One vision</figcaption></figure></section>
+<section class="bridge"><figure class="reveal"><figcaption class="spread" aria-label="Countless connections, one voice"><span>Countless connections </span><span class="rule" aria-hidden="true"></span><b class="strong"> One voice</b></figcaption></figure></section>
 <style>
 .services{--warm:#5f5747;background:var(--sand);color:var(--char);padding:clamp(80px,14vh,160px) var(--pad) var(--air)}
 .services .wrap{max-width:1240px;margin:0 auto}
@@ -203,6 +204,21 @@ a{color:inherit;text-decoration:none}
       s.setAttribute('aria-hidden', 'true');
       s.textContent = ch === ' ' ? ' ' : ch;
       el.appendChild(s);
+    }
+  }
+  // Spread the photo caption letter by letter across the width of the photo
+  for (const cap of document.querySelectorAll('.spread')) {
+    const parts = [...cap.children];
+    cap.textContent = '';
+    for (const part of parts) {
+      if (part.classList.contains('rule')) { cap.appendChild(part); continue; }
+      for (const ch of part.textContent) {
+        const s = document.createElement('span');
+        s.setAttribute('aria-hidden', 'true');
+        if (part.classList.contains('strong')) s.className = 'strong';
+        s.textContent = ch === ' ' ? '\u00a0' : ch;
+        cap.appendChild(s);
+      }
     }
   }
   // The copyright line takes the width of the contact block above it
